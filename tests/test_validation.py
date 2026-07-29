@@ -7,6 +7,14 @@ src/data_processing/validation.py.
 from data_processing.validation import validate_isbn
 
 
-def test_validate_isbn():
-    """Test validate_isbn()."""
-    pass
+def test_valid_isbn():
+    assert validate_isbn("9780306406157") == "9780306406157"
+
+
+def test_invalid_isbn():
+    assert validate_isbn("not-an-isbn") is None
+
+
+def test_wrong_length():
+    assert validate_isbn("123456789") is None
+   
